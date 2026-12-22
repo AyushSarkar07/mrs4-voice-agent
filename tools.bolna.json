@@ -1,0 +1,37 @@
+{
+  "_note": "Bolna custom-function format (from the Phase 2 sprint deck). Replace <SANDBOX_BASE>, paths and params with the Mesa Sandbox domain pack released 23 Dec. Paste the key in Bolna only, never commit it.",
+  "tools": [
+    {
+      "name": "verify_customer",
+      "description": "Use this first, after the caller gives their identifier. Verifies the caller. Call it before any lookup or write.",
+      "pre_call_message": "Thank you. One moment while I verify your details.",
+      "parameters": {"type": "object", "properties": {"id": {"type": "string", "description": "Identifier exactly as the caller said it"}}, "required": ["id"]},
+      "key": "custom_task",
+      "value": {"method": "GET", "param": {"id": "%(id)s"}, "url": "<SANDBOX_BASE>/<verify-path>", "api_token": "Bearer <SANDBOX_KEY>", "headers": {}}
+    },
+    {
+      "name": "lookup_record",
+      "description": "Use this after verification when the caller asks about their record or its status.",
+      "pre_call_message": "Let me pull that up for you.",
+      "parameters": {"type": "object", "properties": {"record_id": {"type": "string", "description": "Record id"}}, "required": ["record_id"]},
+      "key": "custom_task",
+      "value": {"method": "GET", "param": {"record_id": "%(record_id)s"}, "url": "<SANDBOX_BASE>/<lookup-path>", "api_token": "Bearer <SANDBOX_KEY>", "headers": {}}
+    },
+    {
+      "name": "write_action",
+      "description": "Use ONLY after reading the details back and getting a clear yes. Call once, never retry.",
+      "pre_call_message": "I am doing that for you now.",
+      "parameters": {"type": "object", "properties": {"record_id": {"type": "string", "description": "Record id"}}, "required": ["record_id"]},
+      "key": "custom_task",
+      "value": {"method": "POST", "param": {"record_id": "%(record_id)s"}, "url": "<SANDBOX_BASE>/<write-path>", "api_token": "Bearer <SANDBOX_KEY>", "headers": {"Content-Type": "application/json"}}
+    },
+    {
+      "name": "notify",
+      "description": "Use after a successful write to send the confirmation on Telegram or email through the sandbox notify endpoint.",
+      "pre_call_message": "I am sending that to you on Telegram now.",
+      "parameters": {"type": "object", "properties": {"record_id": {"type": "string"}, "message": {"type": "string"}}, "required": ["record_id"]},
+      "key": "custom_task",
+      "value": {"method": "POST", "param": {"record_id": "%(record_id)s", "message": "%(message)s"}, "url": "<SANDBOX_BASE>/<notify-path>", "api_token": "Bearer <SANDBOX_KEY>", "headers": {"Content-Type": "application/json"}}
+    }
+  ]
+}
