@@ -1,0 +1,32 @@
+{
+  "_note": "Replace URLs/params with the Mesa Sandbox API contract from the domain pack (released 23 Dec) and the 16 Dec tool session.",
+  "tools": [
+    {
+      "name": "verify_customer",
+      "description": "Verify caller identity",
+      "pre_call_message": "One moment while I verify your details.",
+      "failure_line": "Sorry, I couldn't verify that right now. Let me connect you to a colleague.",
+      "method": "POST",
+      "url": "<SANDBOX_BASE>/verify",
+      "params": {}
+    },
+    {
+      "name": "lookup_record",
+      "description": "Look up the record for the main task",
+      "pre_call_message": "Let me pull that up for you.",
+      "failure_line": "I can't find that record. Could you repeat the number?",
+      "method": "GET",
+      "url": "<SANDBOX_BASE>/lookup",
+      "params": {}
+    },
+    {
+      "name": "notify",
+      "description": "Send Telegram/email confirmation (action outside the call)",
+      "pre_call_message": "I'm sending that to you on Telegram now.",
+      "failure_line": "I couldn't send the message, but your request is saved.",
+      "method": "POST",
+      "url": "<SANDBOX_BASE>/notify",
+      "params": {}
+    }
+  ]
+}
