@@ -25,3 +25,5 @@ Requirement from the MRS 4 brief (problem statements):
 - MODE 4: English default + Hindi + the third language added. Switching: "requested or auto detected". Add keywords (brand/product names) so STT hears them in every language. Test one call that switches language mid-way.
 - Tool JSON, filler lines and failure lines should also be spoken in the active language: write each filler in all supported languages in the prompt ("say the filler line in the caller's language").
 - Note: lines marked for translation are translated automatically; unmarked lines are spoken as written in the default language. Mark the welcome message and the filler/failure lines for translation.
+
+> UPDATE (from the voice-agent-framework skill): in Bolna use the multilingual setup and let Bolna switch languages by itself. Do NOT put language-switching rules in the prompt; keep only "speak in the caller language, short sentences". See exam-playbook.md.
