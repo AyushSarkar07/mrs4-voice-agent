@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>boAt Warranty Replacement Voice Agent - Riya (demo)</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; background:#FAFAFA; color:#111827; margin:0; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 120px; }
+  h1 { font-size: 30px; margin: 0 0 12px; }
+  p, li { font-size: 17px; line-height: 1.5; color:#1F2937; }
+  .note { font-size: 14px; color:#6B7280; margin-top: 32px; }
+  code { background:#E5E7EB; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Talk to Riya, boAt's warranty replacement voice agent</h1>
+  <p>Click the call button at the bottom right of this page, allow the microphone, and speak. Riya is an AI assistant that checks the warranty on a boAt product and books a free replacement pickup.</p>
+  <p>Try these test callers (fictional records on a mock API):</p>
+  <ul>
+    <li>Happy path: mobile <code>9200000301</code>, pincode <code>560102</code>, Airdopes 141 has no sound.</li>
+    <li>Warranty expired: same caller, the Stone 352 speaker does not charge.</li>
+    <li>Wrong pincode: mobile <code>9200000301</code>, pincode <code>110001</code>.</li>
+  </ul>
+  <p class="note">Class case study for Mesa School of Business, MRS #4. Mock API and mock data. Not affiliated with or endorsed by boAt. Calls are limited to a few minutes each.</p>
+</main>
+
+<bolna-widget
+  agent-id="4d2b0b5d-ae5f-41e3-8ce9-a1dc3d4834b5"
+  public-key="pk_881f343fe4d1b3e70f8de3e533ac95ee"
+  variant="pill">
+</bolna-widget>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>
