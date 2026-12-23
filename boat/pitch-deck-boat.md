@@ -1,0 +1,13 @@
+# Pitch deck – boAt warranty-replacement voice agent (10 slides, max 12; pitch to boAt's Head of Customer Support)
+Rule: put every number next to its source, or mark it "estimate". Your own research numbers go in the [brackets].
+
+1. **Title** – boAt · Warranty replacement voice agent · Ayush Sarkar · Section __
+2. **The problem** – Who calls: a buyer whose earbuds/headphones/speaker/watch stopped working (no sound, no charge, no pairing, battery drain). Each call needs the same checks: who is calling, which order, in warranty?, when can a courier pick it up. A human repeats them every call. Numbers: [support calls per month], [cost of one human call Rs __] (source: ____ or "estimate"), [product price range Rs __].
+3. **Why voice AI, why now** – The agent does the 4 checks in one call with no wait; humans handle only damaged / wrong item / refund / angry callers. Voice AI latency and Indian-language STT are now good enough.
+4. **Live demo** – web-call link (QR) + 60-second recording of one full happy-path call (Airdopes 141 -> RPL number).
+5. **Call flow** – diagram: phone + pincode -> verify_customer -> which order / what is wrong -> check_warranty -> get_pickup_slots -> clear yes -> book_replacement -> read RPL number. 3 edge cases: wrong pincode (asks again, shares nothing), warranty expired / not covered (reads reason, offers ticket), no pickup at pincode (ticket). Handoff: raise_ticket then Transfer Call.
+6. **Under the hood** – STT <provider>, LLM <model>, TTS <provider>, Bolna orchestration, 6 tools on the Mesa mock API, Transfer Call; fillers on every tool; no retry on writes.
+7. **Proof** – [__] test calls, pass rate [__ %] (13 required + extras), latency median [__ s] / worst [__ s] (Bolna Call History Timeline), what failed and what I fixed.
+8. **Business case** – cost per minute Rs __ (agent+telephony+platform), call length __ min -> cost per call Rs __; per resolved call Rs __ vs human Rs __ ; monthly saving at [calls/month] = Rs __ ; payback __ months. Mark estimates.
+9. **Risks and guardrails** – top 3: (1) agent books before a clear yes -> read-back + "maybe is not yes" + write only after yes; (2) invents data -> only tool data, API refuses bad values; (3) provider/API outage -> filler + one retry on reads, ticket fallback, human transfer. Also DPDP consent, PII masking, India data residency.
+10. **Pilot and ask** – 4-week pilot on ONE issue type (e.g. no_sound earbuds), metric: containment >= [60 %] and CSAT not lower than today, go/no-go rule written first; ask: [approve pilot, a test environment for the write APIs, a named owner in support].
