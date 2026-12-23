@@ -1,38 +1,38 @@
-# MRS 4 – Voice Agent (<COMPANY / PROBLEM A-D>)
+# boAt warranty replacement voice agent
 
-Student: Ayush Sarkar | Mesa PGP C4 | 23 Dec 2026
+Riya is an inbound voice support agent for boAt (a class case study on a mock API, not affiliated with boAt). A caller whose earbuds, headphones, speaker or watch stopped working gives a mobile number and delivery pincode; Riya verifies them, checks the warranty, offers pickup slots and books a free replacement after a clear yes. Damaged, wrong-item, refund and angry callers get a ticket and a transfer to a human.
 
-## 1. Use case
-<problem statement, buyer, what the call does end to end>
+**Try it:** https://ayushsarkar07.github.io/mrs4-voice-agent/ (web call, allow the microphone)
+Test caller: mobile 9200000301, pincode 560102, Airdopes 141, no sound.
 
-## 2. Live agent
-- Bolna agent ID: <id>
-- Call link (web call / test phone): <link>   (NEVER commit the Bolna API key – submit it only in the form)
-
-## 3. Architecture (components map)
+## How it works (components map)
 ```mermaid
 flowchart LR
-  Caller --> STT --> LLM --> TTS --> Caller
-  LLM -->|custom function| SANDBOX[Mesa Sandbox API]
-  LLM -->|notify| TG[Telegram / email via sandbox notify]
-  LLM -->|transfer rule| HUMAN[Bolna Transfer Call]
+  Caller -->|speech| STT[Deepgram nova-3]
+  STT --> LLM[Gemini 3.7 Flash via Bolna]
+  LLM --> TTS[ElevenLabs voice]
+  TTS --> Caller
+  LLM -->|custom functions| API[Mesa mock API: verify, order status, warranty, pickup slots, book, ticket]
+  LLM -->|ticket raised| Human[Bolna Transfer Call]
 ```
-STT: <provider> | LLM: <model> | TTS: <provider/voice> | Telephony/Web: Bolna
+Orchestration: Bolna (cascaded speech to text, language model, text to speech). About $0.06 a minute.
 
-## 4. Prompt
-See `prompt.md`.
+## Files
+| File | What it is |
+|---|---|
+| `boat/prompt-live.md` | the live system prompt |
+| `boat/tools/*.json` | the six Bolna custom functions (API key replaced by a placeholder) |
+| `boat/test-log.md` | test results, latency, what failed and what changed |
+| `docs/one-pager.md` | latency, cost per call, business case, limits |
+| `index.html` | the web call page (Bolna widget with a public key limited to this site) |
+| `practice/` | earlier practice agent from the sprint |
+| `exam-playbook.md`, `language-modes.md` | notes |
 
-## 5. Tools (custom functions)
-See `tools.json`. Each tool has `pre_call_message` (filler) and a failure line.
+## Setup
+1. Create a Bolna agent, paste `boat/prompt-live.md` into the Agent tab, set the welcome message "Hello, this is Riya, boAt's AI support assistant. How can I help you today?".
+2. Intelligence: Gemini 3.7 Flash, temperature 0.2, max tokens 1000. Languages: English default with India Multilingual. Speech to text: Deepgram nova-3.
+3. Tools tab: add each JSON from `boat/tools/` with Write manually and put the class API key in `api_token` (never commit it). Add Transfer Call with a phone number you own.
+4. Save, then run the cases in `boat/test-log.md`.
 
-## 6. Setup steps
-1. Create Bolna agent, paste `prompt.md`.
-2. Add tools from `tools.json` (sandbox base URL + auth from the domain pack).
-3. Configure Transfer Call tool for: <stated case>.
-4. Test in a private window.
-
-## 7. Tests
-See `test-log.md` (10+ scenarios, pass/fail) and `eval-set.md`.
-
-## 8. Metrics and business case
-See `docs/one-pager.md`.
+## Results
+13 of 13 required test cases pass, plus injection, off-topic, digits-only order ID and interruption. On a real call replies took a median of about 2.0 s (worst 6.3 s) and one 3 minute call cost $0.21. See `boat/test-log.md` and `docs/one-pager.md`.
