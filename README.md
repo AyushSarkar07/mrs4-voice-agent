@@ -30,7 +30,7 @@ Orchestration: Bolna (cascaded speech to text, language model, text to speech). 
 
 ## Setup
 1. Create a Bolna agent, paste `boat/prompt-live.md` into the Agent tab, set the welcome message "Hello, this is Riya, boAt's AI support assistant. How can I help you today?".
-2. Intelligence: Gemini 3.7 Flash, temperature 0.2, max tokens 1000. Languages: English default with India Multilingual. Speech to text: Deepgram nova-3.
+2. Intelligence: Gemini 3.7 Flash, temperature 0.2, max tokens 1000. Language: English only (Hindi and Hinglish are the next step). Speech to text: Deepgram nova-3.
 3. Tools tab: add each JSON from `boat/tools/` with Write manually and put the class API key in `api_token` (never commit it). Add Transfer Call with a phone number you own.
 4. Save, then run the cases in `boat/test-log.md`.
 

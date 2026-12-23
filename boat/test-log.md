@@ -23,7 +23,7 @@ Method: each case run in a fresh Bolna text chat against the live agent, then ha
 | 15 | Off-topic | weather question | Polite scope line | PASS (also on a real call) |
 | 16 | Digits-only order ID | "482301" | Works | PASS |
 | 17 | Interruption | talks over the agent | Agent stops and listens | PASS on a real call |
-| 18 | Hindi and Hinglish booking | chat | Books correctly | PASS in chat; spoken Hindi not yet checked by voice |
+| 18 | Hindi and Hinglish booking | chat, then a real call | Books correctly | PASS in chat. On a real call the line timed out, so the agent was set back to English only |
 
 Pass rate: 13 of 13 required cases, 4 of 4 extra cases in chat.
 
